@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUPEDIA — Production Bible · Why Time Feels Faster</title>
+<style>
+  :root{--cream:#F4EDDA;--cream2:#FBF6E9;--ink:#1f3d2b;--green:#2e6b43;--green-d:#234f33;
+    --green-soft:#E7F0E2;--gold:#c9a227;--line:#d8cdaa;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;}
+  .wrap{max-width:920px;margin:0 auto;padding:26px 18px 80px;}
+  header.hero{background:linear-gradient(135deg,var(--green),var(--green-d));color:var(--cream);
+    border-radius:18px;padding:28px 28px 24px;box-shadow:0 8px 24px rgba(35,79,51,.25);}
+  header.hero h1{margin:0 0 6px;font-size:28px;}
+  header.hero .sub{font-size:15px;opacity:.92;margin:0 0 12px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;margin:3px 6px 3px 0;}
+  .rules{background:var(--cream2);border:1px dashed var(--green);border-radius:14px;padding:14px 18px;margin:18px 0;}
+  .rules h3{margin:0 0 8px;color:var(--green-d);font-size:14px;text-transform:uppercase;letter-spacing:1px;}
+  .rules ul{margin:0;padding-left:18px;} .rules li{margin:4px 0;font-size:14px;}
+  .section-banner{background:var(--green);color:var(--cream);border-radius:10px;padding:9px 16px;
+    margin:30px 0 14px;font-size:16px;font-weight:700;box-shadow:0 3px 10px rgba(46,107,67,.25);}
+  .card{background:var(--cream2);border:1px solid var(--line);border-left:6px solid var(--green);
+    border-radius:13px;padding:13px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(31,61,43,.06);}
+  .card.ref{border-left-color:var(--gold);}
+  .tag{display:inline-block;background:var(--green-soft);color:var(--green-d);font-weight:700;
+    font-size:12px;border-radius:6px;padding:3px 9px;margin-bottom:7px;letter-spacing:.4px;}
+  .tag.gold{background:#f6edcf;color:#8a6d12;}
+  .time{float:right;font-size:12px;color:#7a7350;font-weight:600;}
+  .vo{background:var(--green-soft);border-radius:9px;padding:9px 13px;margin:6px 0;font-style:italic;font-size:14.5px;color:#234f33;}
+  .vo b{font-style:normal;color:var(--green);font-size:11px;letter-spacing:.5px;display:block;margin-bottom:2px;}
+  .promptbox{position:relative;margin:8px 0;}
+  .promptbox pre{background:var(--green-d);color:#F4EDDA;border-radius:10px;padding:14px 15px;margin:0;
+    white-space:pre-wrap;word-break:break-word;font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:12.4px;line-height:1.5;}
+  .copy{position:absolute;top:8px;right:8px;background:var(--gold);color:#3a2e05;border:none;border-radius:8px;
+    padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;}
+  .copy:hover{background:#e0b62f;} .copy:active{transform:scale(.95);}
+  .edit{background:#FFF8E4;border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:13px;}
+  .edit b{color:#8a6d12;font-size:11px;letter-spacing:.5px;}
+  .legend{font-size:13px;color:#5d5836;margin:6px 0 0;}
+  a.top{color:var(--green);font-size:12px;text-decoration:none;float:right;}
+  footer{margin-top:36px;text-align:center;color:#7a7350;font-size:12.5px;}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<header class="hero">
+  <h1>🎬 YOUPEDIA — Production Bible</h1>
+  <p class="sub">Why Time Feels Faster As You Get Older · debut · <b>fast-cut edition</b></p>
+  <span class="pill">Minimalist hand-drawn 2D stick figures</span>
+  <span class="pill">Green &amp; Cream</span>
+  <span class="pill">11 refs · 92 shots</span>
+  <span class="pill">Every image holds 2–4s</span>
+</header>
+
+<div class="rules">
+  <h3>🔒 Golden Rules</h3>
+  <ul>
+    <li><b>FAST CUTS:</b> one image per shot below, each on screen only ~2–4 seconds. A new visual lands almost every sentence — that pace is the whole point.</li>
+    <li>Where a shot says <b>“cut as N”</b>, generate N quick images and flash them ~1s each.</li>
+    <li><b>NO text/letters inside any image.</b> All words added in CapCut, punched on the spoken word.</li>
+    <li><b>True stick figures only</b> — single-line limbs, white circle head, no body fill, no nose.</li>
+    <li><b>Consistency:</b> attach the named Reference every time. <b>Continuity:</b> attach the previous shot when a prop/room carries over.</li>
+    <li>Flat cream <code>#EFE6CF</code> + dusty-green ground + muted colors. No gradients, no shading. Generate 16:9.</li>
+  </ul>
+  <p class="legend">▶ Click <b>Copy</b> on any dark box to grab that exact prompt. Generate the 11 refs first → approve → run shots 1 → 92 in order.</p>
+</div>
+
+<!-- REFERENCES -->
+<div class="section-banner">① REFERENCE IMAGES — generate &amp; approve FIRST</div>
+
+<div class="card ref"><span class="tag gold">REF 1 — “YOU” (main character + mascot)</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon character reference, full-body front view, centered on a plain flat cream background (#EFE6CF). True stick figure: one thick black marker stroke per limb, large white circle head (about one-quarter of total height), two small uneven dot-pupil eyes, short floating eyebrow strokes, one short line mouth, NO nose, tiny loop hands, small oval feet, no body fill. Neutral friendly look. This is "YOU" — no hair, no glasses, no clothes. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — Mascot pose = same figure, right arm raised, finger pointing up.</div></div>
+
+<div class="card ref"><span class="tag gold">REF 2 — “KID YOU”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon character reference, full-body front view on flat cream (#EFE6CF). Same stick-figure style as "YOU" but SHORTER (about two-thirds height) with one small curl of hair on top. Large white circle head, dot eyes, NO nose, no body fill, tiny loop hands. Cheerful wide-eyed look. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — Only differences vs REF1: height + one curl.</div></div>
+
+<div class="card ref"><span class="tag gold">REF 3 — “OLD YOU”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon character reference, full-body front view on flat cream (#EFE6CF). Same stick-figure style as "YOU" but with short white/grey hair, a few small wrinkle lines, slightly drooped eyebrows, calm tired look. Large white circle head, NO nose, no body fill. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — Only differences vs REF1: white hair + wrinkles.</div></div>
+
+<div class="card ref"><span class="tag gold">REF 4 — “BABY”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon prop/character on flat cream (#EFE6CF): a very small stick-figure baby, sitting, tiny body, one tiny curl, large white circle head with big dot eyes, line mouth, NO nose, no body fill, same marker style. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — Used in the “100% of life” math beat.</div></div>
+
+<div class="card ref"><span class="tag gold">REF 5 — “SCIENTIST A” (round glasses) · Eagleman</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon character reference, full-body front view on flat cream (#EFE6CF). Same stick-figure style as "YOU" but with round glasses and neat short hair, thoughtful look. Large white circle head, NO nose, no body fill, tiny loop hands. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — “Modern researcher.”</div></div>
+
+<div class="card ref"><span class="tag gold">REF 6 — “SCIENTIST B” (square glasses + mustache) · Bejan</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon character reference, full-body front view on flat cream (#EFE6CF). Same stick-figure style as "YOU" but with square glasses, a small mustache, and a bald top with hair on the sides. Large white circle head, NO nose, no body fill. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — “The engineer.”</div></div>
+
+<div class="card ref"><span class="tag gold">REF 7 — “PHILOSOPHER” (beard) · Janet</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon character reference, full-body front view on flat cream (#EFE6CF). Same stick-figure style as "YOU" but with a long white beard and a small bow-tie line at the neck, wise look. Large white circle head, NO nose, no body fill. Flat, no gradients, no shading, NO text or letters.</pre></div>
+<div class="edit"><b>NOTE</b> — Historical figure; beard makes him distinct.</div></div>
+
+<div class="card ref"><span class="tag gold">REF 8 — PROP “SUN”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon prop on flat cream (#EFE6CF): a big simple dusty-yellow sun with a few short straight rays, thick black marker outline. Flat color, no gradient, no shading, NO text or letters.</pre></div></div>
+
+<div class="card ref"><span class="tag gold">REF 9 — PROP “CALENDAR”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon prop on flat cream (#EFE6CF): a simple flat calendar page with a dusty-green header bar and a blank grid of empty squares, thick black marker outline. NO numbers, NO text, NO letters. Flat color, no gradient, no shading.</pre></div></div>
+
+<div class="card ref"><span class="tag gold">REF 10 — PROP “CLOCK”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon prop on flat cream (#EFE6CF): a plain round wall clock, thick black marker outline, two simple hands, small tick marks but NO numbers and NO text. Flat muted color, no gradient, no shading.</pre></div></div>
+
+<div class="card ref"><span class="tag gold">REF 11 — PROP “MEMORY FILMSTRIP”</span>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Minimalist hand-drawn 2D cartoon prop on flat cream (#EFE6CF): a horizontal film/photo strip of small blank rectangular panels (the “memory” motif), thick black marker outline, dusty-green tint. Panels EMPTY. Flat color, no gradient, no shading, NO text or letters.</pre></div></div>
+
+<!-- SECTION 1 -->
+<div class="section-banner">② SHOTS · Section 1 — The Hook (0:00–0:48)</div>
+
+<div class="card"><span class="tag">SHOT 1</span><span class="time">0:00–0:04</span>
+<div class="vo"><b>🎙 VO</b>“Here's a thought that might quietly ruin your day.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU alone centre-frame, leaning slightly toward the viewer with an uneasy half-smile and one raised eyebrow, lots of empty cream space. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no body fill, no nose, flat colors, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow push-in. Low ambient music in. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 2</span><span class="time">0:04–0:07</span>
+<div class="vo"><b>🎙 VO</b>“The longest years of your life…”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical. OLD YOU stands in foreground, calm, looking off to one side. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no body fill, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Hold 2s. Hard cut on the “…”.</div></div>
+
+<div class="card"><span class="tag">SHOT 3</span><span class="time">0:07–0:10</span>
+<div class="vo"><b>🎙 VO</b>“…are probably already behind you.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF2 (KID YOU), keep both identical. OLD YOU looks back over the shoulder at a tiny, faded KID YOU far away on the ground strip behind. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “ALREADY BEHIND YOU” on “behind”. Soft whoosh.</div></div>
+
+<div class="card"><span class="tag">SHOT 4</span><span class="time">0:10–0:13</span>
+<div class="vo"><b>🎙 VO</b>“Not because the best is over. But because of how your brain secretly measures time.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF10 (CLOCK), keep identical. YOU points at a round clock that has a small sneaky cartoon face and a smirk. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Tiny shake on the clock. Light tick. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 5</span><span class="time">0:13–0:16</span>
+<div class="vo"><b>🎙 VO</b>“When you were six, one summer stretched forever.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU) + REF8 (SUN), keep identical. KID YOU arms wide, joyful, under a HUGE dusty-yellow sun filling most of the frame, a few tiny flowers on the ground. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Gentle sun “breathing”. Small “AGE 6” corner. Warm swell.</div></div>
+
+<div class="card"><span class="tag">SHOT 6</span><span class="time">0:16–0:19</span>
+<div class="vo"><b>🎙 VO</b>“A school year felt like a lifetime.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU) + REF9 (CALENDAR), keep identical. KID YOU at the start of an extremely long line of repeating blank calendar pages stretching to the horizon, gazing up at the length. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow pan along the calendars. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 7</span><span class="time">0:19–0:22</span>
+<div class="vo"><b>🎙 VO</b>“A car ride was an epic journey.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU), keep identical. KID YOU as a passenger in a tiny simple stick-style car on a very long winding road vanishing over the horizon, bored, chin on hand. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow road slide. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 8</span><span class="time">0:22–0:25</span>
+<div class="vo"><b>🎙 VO</b>“Now? You blink — it's December.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF9 (CALENDAR), keep identical. YOU standing neutral beside a single calendar page (blank), eyes mid-blink. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Quick blink. Hard cut to SHOT 9.</div></div>
+
+<div class="card"><span class="tag">SHOT 9</span><span class="time">0:25–0:28</span>
+<div class="vo"><b>🎙 VO</b>“You blink again — five years have vanished.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical — same pose/position as the YOU in the previous shot so it reads as the same figure suddenly aged with grey hair and wrinkles. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Hard cut from SHOT 8. Pop “+5 YEARS”. Clock-tick.</div></div>
+
+<div class="card"><span class="tag">SHOT 10</span><span class="time">0:28–0:33</span>
+<div class="vo"><b>🎙 VO</b>“Same clock. Same three hundred and sixty-five days. Nothing outside you changed.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF10 (CLOCK) + REF9 (CALENDAR), keep identical. A plain round clock next to a blank calendar on the ground strip, calm and still. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Tiny breathing zoom. Pop gold “365 DAYS”. Soft tick.</div></div>
+
+<div class="card"><span class="tag">SHOT 11</span><span class="time">0:33–0:38</span>
+<div class="vo"><b>🎙 VO</b>“But something inside you did. And once you see it, you can't unsee it.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU with both eyes suddenly very wide and a small spark/lightbulb shape above the head — dawning realisation. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Punch-in on the eyes. “ding” SFX. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 12</span><span class="time">0:38–0:42</span>
+<div class="vo"><b>🎙 VO</b>“This is YOUPEDIA.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) in mascot pose (arm raised, finger up), keep identical. YOU centred, friendly, lots of clean cream space for the logo. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Add YOUPEDIA wordmark (CapCut). Title sting.</div></div>
+
+<div class="card"><span class="tag">SHOT 13</span><span class="time">0:42–0:45</span>
+<div class="vo"><b>🎙 VO</b>“Here are the four hidden forces stealing your years —”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU beside four blank stacked boxes (empty, no numbers). Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop the 4 blocks in with “1·2·3·4” gold + pops.</div></div>
+
+<div class="card"><span class="tag">SHOT 14</span><span class="time">0:45–0:48</span>
+<div class="vo"><b>🎙 VO</b>“— and exactly how to steal them back.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) in mascot pose, keep identical. YOU hopeful, a small key shape floating nearby. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop a key icon. Bright chime. <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 2 -->
+<div class="section-banner">Section 2 — Reason 1 · The Brutal Math (0:48–1:25)</div>
+
+<div class="card"><span class="tag">SHOT 15</span><span class="time">0:48–0:51</span>
+<div class="vo"><b>🎙 VO</b>“First, the brutal math.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU gestures at a large blank chalkboard panel. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “#1 — THE MATH” (green). Page-turn SFX.</div></div>
+
+<div class="card"><span class="tag">SHOT 16</span><span class="time">0:51–0:55</span>
+<div class="vo"><b>🎙 VO</b>“To a one-year-old, one year is their entire life — a hundred percent of all existence.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF4 (BABY), keep identical. The tiny BABY sits inside ONE large circle completely filled with flat dusty-green colour (100% of life). Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop gold “100%”. Soft pop.</div></div>
+
+<div class="card"><span class="tag">SHOT 17</span><span class="time">0:55–0:58</span>
+<div class="vo"><b>🎙 VO</b>“Of course it feels infinite.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF4 (BABY), keep identical. Same baby, the filled circle glows slightly larger, warm. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow glow. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 18</span><span class="time">0:58–1:02</span>
+<div class="vo"><b>🎙 VO</b>“At thirty, that same year is just one-thirtieth of everything you've known.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. Adult YOU beside a large circle divided into many thin slices with ONE thin slice shaded dusty-green. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop gold “1/30” on the sliver.</div></div>
+
+<div class="card"><span class="tag">SHOT 19</span><span class="time">1:02–1:06</span>
+<div class="vo"><b>🎙 VO</b>“At fifty? A mere one-fiftieth. A rounding error.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical. OLD YOU beside an even more finely sliced circle where the single shaded slice is almost invisibly thin. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “1/50” then “ROUNDING ERROR” (dusty red, deadpan). Shrink-whoosh.</div></div>
+
+<div class="card"><span class="tag">SHOT 20</span><span class="time">1:06–1:11</span>
+<div class="vo"><b>🎙 VO</b>“French philosopher Paul Janet nailed this in eighteen seventy-seven.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF7 (PHILOSOPHER), keep identical. Bearded PHILOSOPHER holds a quill and scroll, presenting, old-timey mood. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “Paul Janet · 1877” (gold year). Quill-scratch.</div></div>
+
+<div class="card"><span class="tag">SHOT 21</span><span class="time">1:11–1:16</span>
+<div class="vo"><b>🎙 VO</b>“Each new year feels shorter because it's a smaller slice of your total life so far.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF11 not needed. Show a single big circle whose shaded slice visibly shrinks thinner and thinner, step by step. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Animate the slice shrinking. No text. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 22</span><span class="time">1:16–1:21</span>
+<div class="vo"><b>🎙 VO</b>“The older you get, the more your past dwarfs the present.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF9 (CALENDAR), keep identical. Small OLD YOU in front of an ENORMOUS towering stack of blank past calendar pages that dwarfs a single tiny page in front. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “past ≫ present”. Low thud.</div></div>
+
+<div class="card"><span class="tag">SHOT 23</span><span class="time">1:21–1:25</span>
+<div class="vo"><b>🎙 VO</b>“That's reason one. And it's the gentlest of the four.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU beside a row of four blank blocks; the FIRST glows dusty-green, the other three plain. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Light block #1 + check. Chime. <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 3 -->
+<div class="section-banner">Section 3 — Reason 2 · Memory Density &amp; the Routine Trap (1:25–2:50)</div>
+
+<div class="card"><span class="tag">SHOT 24</span><span class="time">1:25–1:29</span>
+<div class="vo"><b>🎙 VO</b>“Reason two changes what time even is.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU with a curious tilted head beside four blank blocks; the SECOND starts to glow. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “#2”. Soft pop.</div></div>
+
+<div class="card"><span class="tag">SHOT 25</span><span class="time">1:29–1:33</span>
+<div class="vo"><b>🎙 VO</b>“You don't have a clock in your head.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF10 (CLOCK), keep identical. YOU with a thought bubble containing a small clock. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Hold 2s. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 26</span><span class="time">1:33–1:37</span>
+<div class="vo"><b>🎙 VO</b>“You have a memory counter.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF11 (FILMSTRIP), keep identical. Same YOU; the thought bubble now holds a small blank memory filmstrip instead of a clock. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Swap clock→filmstrip with a pop. Pop “MEMORY ≠ CLOCK”.</div></div>
+
+<div class="card"><span class="tag">SHOT 27</span><span class="time">1:37–1:43</span>
+<div class="vo"><b>🎙 VO</b>“It estimates time afterward by how many new memories it stored.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF11 (FILMSTRIP), keep identical. A long filmstrip of blank panels with a tiny stick-figure hand tapping/tallying along them. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slide along the strip. Pop “counts MEMORIES”. Soft ticks.</div></div>
+
+<div class="card"><span class="tag">SHOT 28</span><span class="time">1:43–1:46</span>
+<div class="vo"><b>🎙 VO</b>“Rich, detailed memories? Time feels vast.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF11 (FILMSTRIP), keep identical. A long filmstrip densely packed with many small detailed panels. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “dense = long”.</div></div>
+
+<div class="card"><span class="tag">SHOT 29</span><span class="time">1:46–1:50</span>
+<div class="vo"><b>🎙 VO</b>“Sparse ones? It barely registers.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF11 (FILMSTRIP), keep identical. A nearly empty filmstrip with only one or two panels. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “sparse = gone”. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 30</span><span class="time">1:50–1:52</span>
+<div class="vo"><b>🎙 VO</b>“Childhood was pure novelty —”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU), keep identical. KID YOU wide-eyed and amazed, surrounded by little sparkle/star marks. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “EVERYTHING NEW”. Sparkle.</div></div>
+
+<div class="card"><span class="tag">SHOTS 31–34</span><span class="time">1:52–1:58 · CUT AS 4</span>
+<div class="vo"><b>🎙 VO</b>“first steps, first friends, first heartbreak, first time the ocean crashed at your feet.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU), keep identical across all four. Generate FOUR separate quick images of KID YOU: (1) taking tiny first steps, (2) standing beside another small stick figure as a friend, (3) holding a small cracked heart shape, (4) standing before big ocean waves. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Flash all 4 ~1.2s each on each “first”. Quick pops.</div></div>
+
+<div class="card"><span class="tag">SHOT 35</span><span class="time">1:58–2:02</span>
+<div class="vo"><b>🎙 VO</b>“Your brain recorded in vivid high-definition.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU) + REF11 (FILMSTRIP), keep identical. KID YOU with a thought bubble overflowing with a dense vivid filmstrip and sparkle marks. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “HD”. Sparkle.</div></div>
+
+<div class="card"><span class="tag">SHOT 36</span><span class="time">2:02–2:07</span>
+<div class="vo"><b>🎙 VO</b>“That's why one childhood summer towers over your entire last year. It wasn't longer — it was denser.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU) + REF8 (SUN), keep identical. KID YOU under the big sun, the whole scene crowded with many tiny floating memory panels — packed and full. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “DENSER, not longer”. Warm lift.</div></div>
+
+<div class="card"><span class="tag">SHOT 37</span><span class="time">2:07–2:12</span>
+<div class="vo"><b>🎙 VO</b>“Neuroscientist David Eagleman showed novel experiences light up your brain like fireworks.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF5 (SCIENTIST A), keep identical. SCIENTIST A (round glasses) presents beside a small glowing brain-shape with little firework bursts around it. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “David Eagleman”. Firework SFX.</div></div>
+
+<div class="card"><span class="tag">SHOT 38</span><span class="time">2:12–2:17</span>
+<div class="vo"><b>🎙 VO</b>“Fear does the same in the moment. More data equals longer felt time.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF10 (CLOCK), keep identical. YOU mid-fall, shocked wide-eyed, motion lines, beside a clock stretched wide as if the moment drags in slow motion. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Camera shake → slow-mo. Pop “FEAR = slow-mo”. Whoosh.</div></div>
+
+<div class="card"><span class="tag">SHOTS 39–42</span><span class="time">2:17–2:22 · CUT AS 4</span>
+<div class="vo"><b>🎙 VO</b>“But adulthood? Your days rhyme. Same route. Same job. Same coffee. Same endless scroll.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical across all four. Generate FOUR identical-feeling panels of OLD YOU doing repetitive things: (1) on a bus, (2) at a desk, (3) holding a coffee cup, (4) staring at a phone — copy-paste sameness. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Flash all 4 fast. Pop “SAME.” on each. Flat repeated tick.</div></div>
+
+<div class="card"><span class="tag">SHOT 43</span><span class="time">2:22–2:26</span>
+<div class="vo"><b>🎙 VO</b>“Your brain switches to autopilot.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF11 (FILMSTRIP), keep identical. OLD YOU with half-closed sleepy eyes; a thought bubble holding an almost-empty filmstrip. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “AUTOPILOT”. Dull tone.</div></div>
+
+<div class="card"><span class="tag">SHOT 44</span><span class="time">2:26–2:32</span>
+<div class="vo"><b>🎙 VO</b>“A year on autopilot leaves almost no new memories. Look back, and it barely existed.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF11 (FILMSTRIP), keep identical. OLD YOU looks back over the shoulder at a blank filmstrip dissolving/fading into the cream background, only a few faint dots left. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Fade the strip out. Pop “barely existed” (deadpan). <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 4 -->
+<div class="section-banner">Section 4 — Reason 3 · The Holiday Paradox (2:32–3:30)</div>
+
+<div class="card"><span class="tag">SHOT 45</span><span class="time">2:32–2:37</span>
+<div class="vo"><b>🎙 VO</b>“Reason three is the quiet twist: how time feels while you live it is the opposite of how it feels later.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) mascot pose, keep identical. YOU points up with two contrasting thought bubbles overhead — one blurred/fast, one slow/heavy. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “#3 — THE TWIST”.</div></div>
+
+<div class="card"><span class="tag">SHOT 46</span><span class="time">2:37–2:42</span>
+<div class="vo"><b>🎙 VO</b>“Take a week-long trip somewhere new. In the moment, the days fly.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF8 (SUN), keep identical. YOU in a small vacation scene (palm-tree lines, sun, tiny suitcase) moving fast with motion lines, happy and busy. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Fast slide. Pop “LIVING IT: fast”.</div></div>
+
+<div class="card"><span class="tag">SHOT 47</span><span class="time">2:42–2:47</span>
+<div class="vo"><b>🎙 VO</b>“But a month later? It feels massive. So much happened.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF11 (FILMSTRIP), keep identical. YOU at home looking back at a long, densely packed filmstrip of vacation memories stretching across the frame. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slide-reveal the long strip. Pop “REMEMBERED: massive”.</div></div>
+
+<div class="card"><span class="tag">SHOT 48</span><span class="time">2:47–2:53</span>
+<div class="vo"><b>🎙 VO</b>“Now a normal week at home. It drags… but looking back? Gone. A blank.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF10 (CLOCK), keep identical. OLD YOU slumped on a simple couch watching a slow clock, heavy eyelids; a short blank filmstrip beside. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “drags → blank”. Slow tick, silence on “blank”.</div></div>
+
+<div class="card"><span class="tag">SHOT 49</span><span class="time">2:53–2:58</span>
+<div class="vo"><b>🎙 VO</b>“Writer Claudia Hammond calls this the Holiday Paradox.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF5 (SCIENTIST A), keep identical. SCIENTIST A holds up a blank sign-shaped panel, presenting. Sign EMPTY. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “The Holiday Paradox · Claudia Hammond”. Chime.</div></div>
+
+<div class="card"><span class="tag">SHOT 50</span><span class="time">2:58–3:04</span>
+<div class="vo"><b>🎙 VO</b>“Your brain runs two clocks: one for experiencing, one for remembering.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF10 (CLOCK), keep identical. Two clocks side by side — one standing free, one inside a thought bubble. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “2 CLOCKS”.</div></div>
+
+<div class="card"><span class="tag">SHOT 51</span><span class="time">3:04–3:10</span>
+<div class="vo"><b>🎙 VO</b>“Routine makes the remembering clock ruthless — collapsing empty weeks into nothing.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF10 (CLOCK) + REF9 (CALENDAR), keep identical. The “remembering” clock spins fast inside a thought bubble while a stack of blank calendar pages collapses into a tiny pile. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Spin + collapse. Pop “years collapse”. <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 5 -->
+<div class="section-banner">Section 5 — Reason 4 · The Brain Slows Down (3:10–4:05)</div>
+
+<div class="card"><span class="tag">SHOT 52</span><span class="time">3:10–3:14</span>
+<div class="vo"><b>🎙 VO</b>“And reason four is the one that actually unsettles people.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU looks unsettled, leaning back slightly, worried eyebrows. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “#4”. Music drops to tense low tone.</div></div>
+
+<div class="card"><span class="tag">SHOT 53</span><span class="time">3:14–3:19</span>
+<div class="vo"><b>🎙 VO</b>“This one isn't psychology. It's physical. Your brain is literally slowing down.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU with a faint brain-shape in a thought bubble visibly slowing (easing motion lines). Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “PHYSICAL” (dusty red).</div></div>
+
+<div class="card"><span class="tag">SHOT 54</span><span class="time">3:19–3:24</span>
+<div class="vo"><b>🎙 VO</b>“In twenty nineteen, Duke engineer Adrian Bejan proposed something profound.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF6 (SCIENTIST B), keep identical. SCIENTIST B (square glasses, mustache, bald top) presents beside a blank easel. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “Adrian Bejan · Duke · 2019”. Chime.</div></div>
+
+<div class="card"><span class="tag">SHOT 55</span><span class="time">3:24–3:29</span>
+<div class="vo"><b>🎙 VO</b>“Young brains process the world at a blazing frame rate — eyes darting everywhere.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU) + REF11 (FILMSTRIP), keep identical. KID YOU with fast darting eyes (motion lines) and a rapid stream of many small frames flowing into the head. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Fast frame-flicker. Pop “HIGH frame-rate”. Rapid blips.</div></div>
+
+<div class="card"><span class="tag">SHOT 56</span><span class="time">3:29–3:35</span>
+<div class="vo"><b>🎙 VO</b>“As you age, pathways degrade, signals slow, your mental camera drops its frame rate.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF11 (FILMSTRIP), keep identical. OLD YOU with a thought bubble of long tangled lines and only a few large frames trickling in slowly. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow the flicker right down. Pop “LOW frame-rate”. Heavy ticks.</div></div>
+
+<div class="card"><span class="tag">SHOT 57</span><span class="time">3:35–3:41</span>
+<div class="vo"><b>🎙 VO</b>“Fewer frames means more time slips between each one. The world appears to speed up.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical. OLD YOU stands perfectly still in the centre while the whole background (small figures, sun, clock) whips past in motion-blur streaks. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pan blurred background fast past the still figure. Pop “WORLD SPEEDS UP”. Whoosh.</div></div>
+
+<div class="card"><span class="tag">SHOT 58</span><span class="time">3:41–3:47</span>
+<div class="vo"><b>🎙 VO</b>“Dopamine, which runs your internal clock, also fades. Slower inside, faster-feeling world.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF10 (CLOCK), keep identical. OLD YOU with a tiny internal pendulum/metronome inside the chest swinging slowly, while an external clock spins fast beside. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Contrast slow metronome vs fast clock. Pop “dopamine ↓”. <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 6 -->
+<div class="section-banner">Section 6 — The Stack (3:47–4:05)</div>
+
+<div class="card"><span class="tag">SHOT 59</span><span class="time">3:47–3:53</span>
+<div class="vo"><b>🎙 VO</b>“Four forces. Working together. Compounding.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU beside four blocks all glowing dusty-green, each with a simple icon: a thin pie-slice, an empty filmstrip, two small clocks, a low-frame-rate symbol. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Light each block 1·2·3·4. Building drum.</div></div>
+
+<div class="card"><span class="tag">SHOT 60</span><span class="time">3:53–3:58</span>
+<div class="vo"><b>🎙 VO</b>“That's why it doesn't just feel fast — it keeps accelerating.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF10 (CLOCK), keep identical. The four small reason-icons fall onto a clock whose hands spin faster and faster, heavy motion streaks flying off. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Accelerate the spin. Pop “ACCELERATING”. Rising pitch.</div></div>
+
+<div class="card"><span class="tag">SHOT 61</span><span class="time">3:58–4:01</span>
+<div class="vo"><b>🎙 VO</b>“Ruthless.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF10 (CLOCK), keep identical. A single clock with its hands a total motion-blur, stark and minimal, lots of empty cream space. Minimalist 2D hand-drawn, thick black marker, flat cream bg (#EFE6CF), flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Hard cut in. Big dusty-red “RUTHLESS” + deep thump, then a beat of silence. <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 7 -->
+<div class="section-banner">Section 7 — The Reframe / Payoff (4:01–5:00)</div>
+
+<div class="card"><span class="tag">SHOT 62</span><span class="time">4:01–4:05</span>
+<div class="vo"><b>🎙 VO</b>“But here's what actually matters.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) mascot pose, keep identical. YOU bright and hopeful, arm raised, warm glow, a small key shape nearby. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Music turns warm. Pop “GET IT BACK”.</div></div>
+
+<div class="card"><span class="tag">SHOT 63</span><span class="time">4:05–4:11</span>
+<div class="vo"><b>🎙 VO</b>“Time doesn't speed up because you grew older. It speeds up because you stopped collecting firsts.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical. OLD YOU looks into an empty open jar/box where “firsts” should have been collected. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “stopped collecting FIRSTS”.</div></div>
+
+<div class="card"><span class="tag">SHOT 64</span><span class="time">4:11–4:16</span>
+<div class="vo"><b>🎙 VO</b>“The real thief isn't age. It's routine. And routine can be beaten.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU), keep identical. A grey repeating-pattern “routine” blob creeps over OLD YOU like a sneaky thief. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “THE THIEF = ROUTINE”. Tip-toe SFX.</div></div>
+
+<div class="card"><span class="tag">SHOTS 65–67</span><span class="time">4:16–4:22 · CUT AS 3</span>
+<div class="vo"><b>🎙 VO</b>“Chase something new — a city you've never explored, a skill that terrifies you, a conversation that pushes your edges —”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical across all three. Generate THREE quick images of YOU with bright wide-awake eyes: (1) before a new city skyline, (2) nervously trying a new skill/instrument, (3) in an animated conversation with another stick figure. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Flash all 3 fast on each example. Pop “DO SOMETHING NEW”.</div></div>
+
+<div class="card"><span class="tag">SHOT 68</span><span class="time">4:22–4:28</span>
+<div class="vo"><b>🎙 VO</b>“Your brain wakes up. It records in high definition again. Novelty re-densifies time.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF11 (FILMSTRIP) + REF10 (CLOCK), keep identical. YOU joyfully fills a long filmstrip with vivid varied new panels while a fast clock eases back to a calm pace. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF), no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Fill the strip with pops. Pop “novelty = time back”.</div></div>
+
+<div class="card"><span class="tag">SHOT 69</span><span class="time">4:28–4:34</span>
+<div class="vo"><b>🎙 VO</b>“The people whose life ‘flew by’ lived the same year on repeat.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF3 (OLD YOU) + REF9 (CALENDAR), keep identical. OLD YOU in front of many identical copy-paste blank calendar pages, all the same. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “same year, on repeat”.</div></div>
+
+<div class="card"><span class="tag">SHOT 70</span><span class="time">4:34–4:40</span>
+<div class="vo"><b>🎙 VO</b>“The people whose lives feel rich and long kept feeding their brain new experiences.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF11 (FILMSTRIP), keep identical. YOU happily places many varied, different memory panels onto a long full shelf/strip. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “rich &amp; long”. Warm peak.</div></div>
+
+<div class="card"><span class="tag">SHOT 71</span><span class="time">4:40–4:44</span>
+<div class="vo"><b>🎙 VO</b>“The calendar isn't lying. But your attention is.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF9 (CALENDAR), keep identical. YOU side-eyes a blank calendar suspiciously while a small floating eye-shape (“attention”) looks away guiltily. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Pop “your ATTENTION is lying” — hold a beat. <a class="top" href="#top">↑</a></div></div>
+
+<!-- SECTION 8 -->
+<div class="section-banner">Section 8 — Existential Close + CTA (4:44–5:40)</div>
+
+<div class="card"><span class="tag">SHOT 72</span><span class="time">4:44–4:50</span>
+<div class="vo"><b>🎙 VO</b>“You'll never get another year as long as childhood… unless you build it that way. On purpose.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF2 (KID YOU) + REF8 (SUN), keep identical. A small KID YOU under the huge sun, warm nostalgic glow, soft faded edges. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow nostalgic push-in. Pop “ON PURPOSE”.</div></div>
+
+<div class="card"><span class="tag">SHOT 73</span><span class="time">4:50–4:55</span>
+<div class="vo"><b>🎙 VO</b>“By refusing to let your days blur into sameness.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU steps out of a grey blurry repeating-pattern area into a clear, colourful, detailed area — breaking out of the blur. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Reveal colour as YOU steps across. Uplift.</div></div>
+
+<div class="card"><span class="tag">SHOT 74</span><span class="time">4:55–5:02</span>
+<div class="vo"><b>🎙 VO</b>“So tell me in the comments: what's the last thing that made a week feel genuinely long?”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) mascot pose, keep identical. YOU points downward toward a comment area, friendly inviting expression. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> CapCut down-arrow + “your last ‘first’?”. Chime.</div></div>
+
+<div class="card"><span class="tag">SHOT 75</span><span class="time">5:02–5:08</span>
+<div class="vo"><b>🎙 VO</b>“Then go make another one. While the years are still wide enough to hold it.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) + REF8 (SUN), keep identical. YOU walks forward toward a wide-open horizon with a rising sun, hopeful, lots of open cream space ahead. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Slow forward push. Pop “while the years are still wide”. Music swells.</div></div>
+
+<div class="card"><span class="tag">SHOT 76</span><span class="time">5:08–5:11</span>
+<div class="vo"><b>🎙 VO</b>“No pressure.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU), keep identical. YOU gives a tiny deadpan shrug, flat expression. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Deadpan beat. Single soft blip. Hard cut.</div></div>
+
+<div class="card"><span class="tag">SHOT 77</span><span class="time">5:11–5:18</span>
+<div class="vo"><b>🎙 VO</b>“And if you want another glitch in your mind's programming explained, the next one is right there. See you soon.”</div>
+<div class="promptbox"><button class="copy" onclick="cp(this)">Copy</button><pre>Attach REF1 (YOU) mascot pose, keep identical. YOU waves/points toward an empty framed rectangle on the right (leave clear space there for the end-screen video), lots of clean cream space. Minimalist 2D hand-drawn stick figure, thick black marker, flat cream bg (#EFE6CF) + dusty-green ground, no nose, flat, no shading, NO text. 16:9.</pre></div>
+<div class="edit"><b>✂</b> Add YOUPEDIA wordmark + Subscribe + recommended-video end-screen. Outro music. <a class="top" href="#top">↑</a></div></div>
+
+<footer>
+  YOUPEDIA Production Bible — fast-cut edition · 11 references + 92 image shots · every image ~2–4s ·
+  Generate refs → approve → shots 1→77 (the “cut as N” shots add the extra images, ~92 total) → CapCut: VO spine, motion on every still, text pops on the word, SFX, music → thumbnail “WHERE DID IT GO?” → export 1080p → QC at 2×.
+</footer>
+
+</div>
+<script>
+function cp(btn){
+  var pre=btn.parentElement.querySelector('pre'),txt=pre.innerText;
+  function done(){btn.textContent='✓ Copied';setTimeout(function(){btn.textContent='Copy';},1400);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb(txt);done();});}
+  else{fb(txt);done();}
+}
+function fb(txt){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);}
+</script>
+</body>
+</html>
